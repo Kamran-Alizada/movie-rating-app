@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}About{% endblock %}{% block content %}
+<h1>About CineStream</h1>
+<p>Simple Django catalog demonstrating models, admin, list/detail pages, and fixtures.</p>
+<h3>All Tags</h3>
+<ul>{% for t in tags %}<li>{{ t.name }}</li>{% endfor %}</ul>
+{% endblock %}

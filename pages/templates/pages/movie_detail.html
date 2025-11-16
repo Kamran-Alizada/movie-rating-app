@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ movie.title }}{% endblock %}
+{% block content %}
+<div class="movie-detail">
+  <h1>{{ movie.title }}</h1>
+  <p><strong>Release:</strong> {{ movie.release_date|date:"F d, Y" }}</p>
+  <p class="rating">⭐ {{ movie.rating }}/10</p>
+  <p>{{ movie.description }}</p>
+
+  {% if movie.long_description %}
+    <p>{{ movie.long_description }}</p>
+  {% endif %}
+
+  <p><strong>Genres:</strong>
+    {% for g in movie.genres.all %}<span class="badge">{{ g.name }}</span>{% endfor %}
+  </p>
+
+  <div class="links">
+    {% if movie.imdb_url %}
+      <a href="{{ movie.imdb_url }}" target="_blank" class="btn btn-imdb">View on IMDb</a>
+    {% endif %}
+    {% if movie.trailer_url %}
+      <a href="{{ movie.trailer_url }}" target="_blank" class="btn btn-trailer">Watch Trailer</a>
+    {% endif %}
+  </div>
+
+  <a href="{% url 'pages:movies_list' %}" class="btn btn-details">Back to Movies</a>
+</div>
+{% endblock %}

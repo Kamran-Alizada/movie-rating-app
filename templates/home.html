@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section">
+  <h1>Welcome to CineStream</h1>
+  <p>Explore top-rated films, trailers, and IMDb insights — all in one place.</p>
+</section>
+
+<section class="featured">
+  <h2>Featured Movies</h2>
+  <div class="movie-grid">
+    {% for m in featured %}
+    <div class="movie-card">
+      <h3>{{ m.title }}</h3>
+      <p class="desc">{{ m.description|truncatewords:15 }}</p>
+      <p class="rating">⭐ {{ m.rating }}/10</p>
+      <p><strong>Genres:</strong>
+        {% for g in m.genres.all %}<span class="badge">{{ g.name }}</span>{% endfor %}
+      </p>
+      <div class="links">
+        {% if m.imdb_url %}
+          <a href="{{ m.imdb_url }}" target="_blank" class="btn btn-imdb">IMDb</a>
+        {% endif %}
+        {% if m.trailer_url %}
+          <a href="{{ m.trailer_url }}" target="_blank" class="btn btn-trailer">Trailer</a>
+        {% endif %}
+        <a href="{% url 'pages:movie_detail' m.slug %}" class="btn btn-details">Details</a>
+      </div>
+    </div>
+    {% empty %}
+      <p>No featured movies available.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
